@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockFlow | Inventory Management</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">S</div>
+        <span>Stock<span class="brand-light">Flow</span></span>
+      </div>
+
+      <p class="menu-label">MAIN MENU</p>
+      <nav>
+        <button class="nav-link active" data-page="dashboard">
+          <span>▦</span> Dashboard
+        </button>
+        <button class="nav-link" data-page="inventory">
+          <span>▤</span> Inventory
+        </button>
+        <button class="nav-link" data-page="sales">
+          <span>↗</span> Sales
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="user-card">
+          <div class="avatar">A</div>
+          <div>
+            <strong>Administrator</strong>
+            <small>Stock Manager</small>
+          </div>
+        </div>
+        <p class="sidebar-note">StockFlow v1.0</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">INVENTORY MANAGEMENT</p>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="top-actions">
+          <span class="status-dot"></span>
+          <span class="online-text">System Online</span>
+          <button class="primary-btn" id="top-add-btn">+ Add Product</button>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="dashboard-page">
+        <div class="welcome">
+          <div>
+            <h2>Welcome back, Admin 👋</h2>
+            <p>Here's what's happening with your inventory today.</p>
+          </div>
+          <span class="date-label" id="today-date"></span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Total Products</span>
+              <span class="stat-icon purple">▤</span>
+            </div>
+            <h2 id="total-products">0</h2>
+            <small>Products in your inventory</small>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Total Stock Units</span>
+              <span class="stat-icon blue">▦</span>
+            </div>
+            <h2 id="total-units">0</h2>
+            <small>Available units in stock</small>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Low Stock Items</span>
+              <span class="stat-icon orange">!</span>
+            </div>
+            <h2 id="low-stock">0</h2>
+            <small>Products needing restock</small>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Total Sales</span>
+              <span class="stat-icon green">₦</span>
+            </div>
+            <h2 id="total-sales">₦0</h2>
+            <small>Recorded sales value</small>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Recent Products</h3>
+                <p>Your latest inventory items</p>
+              </div>
+              <button class="text-btn" data-go="inventory">View all</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>PRODUCT</th>
+                    <th>PRICE</th>
+                    <th>QUANTITY</th>
+                    <th>STATUS</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-products"></tbody>
+              </table>
+            </div>
+            <p class="empty-message" id="recent-empty">No products yet. Add your first product.</p>
+          </section>
+
+          <section class="panel alerts-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Stock Alerts</h3>
+                <p>Products running low</p>
+              </div>
+              <span class="alert-count" id="alert-count">0</span>
+            </div>
+            <div id="alert-list"></div>
+            <p class="empty-message" id="alerts-empty">All products are sufficiently stocked.</p>
+          </section>
+        </div>
+      </section>
+
+      <!-- INVENTORY -->
+      <section class="page" id="inventory-page">
+        <div class="page-intro">
+          <div>
+            <h2>Product Inventory</h2>
+            <p>Add, update, search and manage your products.</p>
+          </div>
+          <button class="primary-btn" id="inventory-add-btn">+ Add Product</button>
+        </div>
+
+        <section class="panel">
+          <div class="toolbar">
+            <input type="search" id="search-input" placeholder="Search products...">
+            <select id="category-filter">
+              <option value="all">All Categories</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Food">Food</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>PRODUCT</th>
+                  <th>CATEGORY</th>
+                  <th>PRICE</th>
+                  <th>QUANTITY</th>
+                  <th>STATUS</th>
+                  <th>ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-table"></tbody>
+            </table>
+          </div>
+          <p class="empty-message" id="inventory-empty">No products found.</p>
+        </section>
+      </section>
+
+      <!-- SALES -->
+      <section class="page" id="sales-page">
+        <div class="page-intro">
+          <div>
+            <h2>Sales Management</h2>
+            <p>Record sales and automatically update your stock.</p>
+          </div>
+        </div>
+
+        <div class="sales-layout">
+          <section class="panel sale-form">
+            <h3>Record a Sale</h3>
+            <p class="panel-subtitle">Enter the product and quantity sold.</p>
+
+            <label for="sale-product">Select Product</label>
+            <select id="sale-product">
+              <option value="">Choose a product</option>
+            </select>
+
+            <label for="sale-quantity">Quantity Sold</label>
+            <input type="number" id="sale-quantity" min="1" value="1">
+
+            <div class="sale-preview" id="sale-preview">
+              <span>Sale total</span>
+              <strong id="sale-total">₦0</strong>
+            </div>
+
+            <button class="primary-btn full-btn" id="record-sale-btn">Record Sale</button>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Sales History</h3>
+                <p>Previously recorded transactions</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>PRODUCT</th>
+                    <th>QUANTITY</th>
+                    <th>TOTAL</th>
+                    <th>DATE</th>
+                  </tr>
+                </thead>
+                <tbody id="sales-table"></tbody>
+              </table>
+            </div>
+            <p class="empty-message" id="sales-empty">No sales have been recorded.</p>
+          </section>
+        </div>
+      </section>
+
+      <footer class="footer">
+  <div class="footer-project">
+    © 2026 StockFlow Inventory System
+  </div>
+
+  <div class="student-details">
+    <strong>Made by: Abang Emmanuel Olor-ochuwe</strong>
+    <span>Matric Number: 23/SEN/002</span>
+    <span>Department: Software Engineering</span>
+  </div>
+</footer>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal-backdrop" id="product-modal">
+    <div class="modal">
+      <div class="modal-heading">
+        <div>
+          <h2 id="modal-title">Add New Product</h2>
+          <p>Enter the product information below.</p>
+        </div>
+        <button class="close-btn" id="close-modal" aria-label="Close">×</button>
+      </div>
+
+      <form id="product-form">
+        <input type="hidden" id="product-id">
+
+        <label for="product-name">Product Name</label>
+        <input type="text" id="product-name" placeholder="e.g. Wireless Headphones" required>
+
+        <label for="product-category">Category</label>
+        <select id="product-category" required>
+          <option value="">Select category</option>
+          <option>Electronics</option>
+          <option>Food</option>
+          <option>Fashion</option>
+          <option>Other</option>
+        </select>
+
+        <div class="form-row">
+          <div>
+            <label for="product-price">Price (₦)</label>
+            <input type="number" id="product-price" min="0.01" step="0.01" placeholder="0" required>
+          </div>
+          <div>
+            <label for="product-quantity">Quantity</label>
+            <input type="number" id="product-quantity" min="0" step="1" placeholder="0" required>
+          </div>
+        </div>
+
+        <label for="product-threshold">Low Stock Alert Level</label>
+        <input type="number" id="product-threshold" min="0" step="1" value="5" required>
+
+        <button type="submit" class="primary-btn full-btn" id="save-product-btn">Save Product</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
